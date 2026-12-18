@@ -261,6 +261,7 @@
       <a href="#why" class="nav-link">Why It Wins</a>
       <a href="#features" class="nav-link">Features</a>
       <a href="#night" class="nav-link">Night</a>
+      <a href="#pools" class="nav-link">Pools</a>
       <a href="https://dashboard.useverdevision.com" class="nav-link">Log In</a>
       <a href="#pricing" class="nav-cta">Get Founding Pricing</a>
     </div>
@@ -633,6 +634,38 @@
     </div>
   </section>
 
+  <!-- POOLS — the pool builder, shown by a real capture from the headset:
+       an L-shaped pool laid out in the yard, then depth, a baja shelf, steps
+       and a raised hot tub, then finishes and water. Mirrors the night
+       spread (yard left this time, copy right). Silent, looping, and only
+       fetched / played while on screen (main.js). The clip is hosted on R2
+       beside the demo recording; the second <source> is a local copy for
+       previewing (assets/video is gitignored, so it 404s in production and
+       the browser just keeps the first). -->
+  <section class="pools" id="pools" data-reveal-section>
+    <div class="container pools-grid">
+      <figure class="pools-figure reveal reveal-3">
+        <div class="pools-window">
+          <video class="pools-video" id="pools-video" muted loop playsinline preload="none" poster="assets/img/pool-poster.jpg" aria-label="Designing an L-shaped pool with a baja shelf and hot tub in Verde Vision on Apple Vision Pro">
+            <source src="https://pub-cc7a1d5c152b4c65b070cb253d4e7fb8.r2.dev/pool-demo.mp4" type="video/mp4" />
+            <source src="assets/video/pool-demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="pools-caption">
+          <span class="pools-caption-steps"><span>Shape</span><span>Depth</span><span>Features</span><span>Finish</span></span>
+          <span>Captured in Verde Vision on Apple Vision Pro</span>
+        </figcaption>
+      </figure>
+
+      <div class="pools-copy">
+        <div class="section-label reveal">pools</div>
+        <h2 class="reveal reveal-2">Now with pools. <em>Built right where they'll go.</em></h2>
+        <p class="pools-sub reveal reveal-3">Lay the pool out in the actual yard. Pick a shape and stretch it to fit, set the depth, then add steps, a baja shelf and a raised hot tub.</p>
+        <p class="pools-sub reveal reveal-3">Choose the plaster, waterline tile and coping, and fill it with water. Your client walks the deck and looks into their pool before anyone breaks ground.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- CATALOG — three slow shelves of real renders straight from the app.
        Rows are duplicated by main.js for a seamless loop; hover pauses. -->
   <section class="catalog" id="catalog" data-reveal-section>
@@ -913,6 +946,7 @@
           <ul>
             <li><a href="#in-action">See it in action</a></li>
             <li><a href="#night">Night mode</a></li>
+            <li><a href="#pools">Pools</a></li>
             <li><a href="#why">Why it wins</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#catalog">Catalog</a></li>

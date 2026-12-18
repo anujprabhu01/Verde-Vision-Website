@@ -455,6 +455,35 @@ if (actionProgress && demoVideo) {
   });
 }
 
+// ── Pools clip: silent loop, fetched and played only while on screen ──
+// preload="none" keeps the 13MB file off the wire until the section is near.
+// With reduced motion it never starts by itself; a click plays or pauses it
+// either way. A pause the visitor chose stays put until they click again.
+const poolsVideo = document.getElementById('pools-video');
+if (poolsVideo) {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let poolsInView = false;
+  let pausedByVisitor = calm;
+  const tryPlay = () => {
+    const p = poolsVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  };
+  new IntersectionObserver((entries) => {
+    poolsInView = entries[entries.length - 1].isIntersecting;
+    if (poolsInView && !pausedByVisitor) tryPlay();
+    else poolsVideo.pause();
+  }, { threshold: 0.25 }).observe(poolsVideo);
+  // Same queued-play race as the demo clip: re-pause if playback lands
+  // after the section has already scrolled away.
+  poolsVideo.addEventListener('playing', () => {
+    if (!poolsInView) poolsVideo.pause();
+  });
+  poolsVideo.addEventListener('click', () => {
+    if (poolsVideo.paused) { pausedByVisitor = false; tryPlay(); }
+    else { pausedByVisitor = true; poolsVideo.pause(); }
+  });
+}
+
 
 // ── Active nav link on scroll ──
 const sections = document.querySelectorAll('section[id]');
