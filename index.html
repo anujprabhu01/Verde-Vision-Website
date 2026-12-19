@@ -141,10 +141,10 @@
        underneath is ever shown unstyled. -->
   <link id="app-fonts" rel="stylesheet" media="print" onload="this.media='all'"
         href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap" />
-  <link id="app-css" rel="stylesheet" media="print" onload="this.media='all'" href="styles.css?v=151" />
+  <link id="app-css" rel="stylesheet" media="print" onload="this.media='all'" href="styles.css?v=152" />
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=151" />
+    <link rel="stylesheet" href="styles.css?v=152" />
   </noscript>
 </head>
 <body>
@@ -232,17 +232,6 @@
     })();
   </script>
 
-  <!-- ANNOUNCEMENT BANNER — hidden on arrival. main.js drops it in a few
-       seconds after the page settles, holds it long enough to read, then
-       retires it. Once per session. -->
-  <div class="site-banner" id="site-banner">
-    <p class="site-banner-text">
-      <span class="banner-full"><strong>We're launching at The Landscape Expo</strong> - Anaheim, November 4-5.<span class="banner-more"> Come see Verde Vision live.</span></span>
-      <span class="banner-short"><strong>The Landscape Expo</strong> - Anaheim, Nov 4-5</span>
-    </p>
-    <button class="banner-close" id="banner-close" aria-label="Dismiss announcement" type="button">&times;</button>
-  </div>
-
   <!-- SCROLL PROGRESS -->
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -259,11 +248,10 @@
     </button>
     <div class="nav-links" id="nav-links">
       <a href="#why" class="nav-link">Why It Wins</a>
+      <a href="#capabilities" class="nav-link">Capabilities</a>
       <a href="#features" class="nav-link">Features</a>
-      <a href="#night" class="nav-link">Night</a>
-      <a href="#pools" class="nav-link">Pools</a>
       <a href="https://dashboard.useverdevision.com" class="nav-link">Log In</a>
-      <a href="#pricing" class="nav-cta">Get Founding Pricing</a>
+      <a href="#pricing" class="nav-cta">Start Free Trial</a>
     </div>
   </nav>
 
@@ -503,7 +491,108 @@
     </div>
   </section>
 
-  <!-- FEATURES — the five capabilities as editorial statements that reveal
+  <!-- CAPABILITIES — the whole yard as five tall photo cards. The card photos
+       are concept images; each card opens a dialog with the real headset
+       capture where one exists. Hardscapes and Furniture reuse the card photo,
+       labelled as a concept image, until captures exist. Replaced the separate
+       Night and Pools spreads. -->
+  <section class="caps" id="capabilities" data-reveal-section>
+    <div class="caps-head">
+      <h2 class="reveal">Design the entire backyard.</h2>
+      <a class="caps-demo reveal reveal-2" href="#in-action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch demo</a>
+    </div>
+    <ul class="caps-cards reveal reveal-3" id="caps-cards">
+      <li><button type="button" class="caps-card" data-cap="pools" aria-haspopup="dialog">
+        <img src="assets/capabilities/card-pools.webp" alt="" width="316" height="548" loading="lazy" decoding="async" />
+        <svg class="caps-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M7 5h12v12"/></svg>
+        <span class="caps-name">Pools</span>
+      </button></li>
+      <li><button type="button" class="caps-card" data-cap="hardscapes" aria-haspopup="dialog">
+        <img src="assets/capabilities/card-hardscapes.webp" alt="" width="760" height="1371" loading="lazy" decoding="async" />
+        <svg class="caps-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M7 5h12v12"/></svg>
+        <span class="caps-name">Hardscapes</span>
+      </button></li>
+      <li><button type="button" class="caps-card" data-cap="plants" aria-haspopup="dialog">
+        <img src="assets/capabilities/card-plants.webp" alt="" width="316" height="548" loading="lazy" decoding="async" />
+        <svg class="caps-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M7 5h12v12"/></svg>
+        <span class="caps-name">Plants</span>
+      </button></li>
+      <li><button type="button" class="caps-card" data-cap="lighting" aria-haspopup="dialog">
+        <img src="assets/capabilities/card-lighting.webp" alt="" width="316" height="548" loading="lazy" decoding="async" />
+        <svg class="caps-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M7 5h12v12"/></svg>
+        <span class="caps-name">Lighting</span>
+      </button></li>
+      <li><button type="button" class="caps-card" data-cap="furniture" aria-haspopup="dialog">
+        <img src="assets/capabilities/card-furniture.webp" alt="" width="316" height="548" loading="lazy" decoding="async" />
+        <svg class="caps-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M7 5h12v12"/></svg>
+        <span class="caps-name">Furniture</span>
+      </button></li>
+    </ul>
+
+    <dialog class="caps-dialog" id="caps-dialog">
+      <button type="button" class="pc-close" aria-label="Close">&times;</button>
+      <article class="caps-detail" data-cap="pools" hidden>
+        <figure class="caps-media">
+            <video class="caps-video" muted loop playsinline preload="none" poster="assets/capabilities/pools-poster.webp" aria-label="Designing an L-shaped pool with a baja shelf and hot tub in Verde Vision">
+              <source src="https://pub-cc7a1d5c152b4c65b070cb253d4e7fb8.r2.dev/pool-demo.mp4" type="video/mp4" />
+            </video>
+        </figure>
+        <div class="caps-detail-copy">
+            <h3 id="caps-title-pools">Pools, built <em>where they'll go.</em></h3>
+            <p>Pick a shape and stretch it to fit, set the depth, add steps, a baja shelf and a raised hot tub. Choose the finishes and fill it with water.</p>
+            <p class="caps-note">Captured in Verde Vision on Apple Vision Pro</p>
+        </div>
+      </article>
+      <article class="caps-detail is-photo" data-cap="hardscapes" hidden>
+        <figure class="caps-media">
+            <img src="assets/capabilities/card-hardscapes.webp" alt="" width="760" height="1371" loading="lazy" decoding="async" />
+        </figure>
+        <div class="caps-detail-copy">
+            <h3 id="caps-title-hardscapes">The bones of <em>the yard.</em></h3>
+            <p>Trace out patios, paths and lawn in pavers, travertine, flagstone or turf, and set boulders where they'll actually sit, so the client sees the whole yard, not just the plants.</p>
+            <p class="caps-note">Concept image</p>
+        </div>
+      </article>
+      <article class="caps-detail" data-cap="plants" hidden>
+        <figure class="caps-media">
+            <img src="assets/capabilities/planting.webp" width="1280" height="720" alt="Ocotillo, agave, lantana and boulders placed in a gravel yard in Verde Vision" loading="lazy" decoding="async" />
+        </figure>
+        <div class="caps-detail-copy">
+            <h3 id="caps-title-plants">Real plants, <em>at real size.</em></h3>
+            <p>Pick from a growing library of Desert Southwest plants, most scanned from the real thing. Look where it goes, pinch, and it's planted. Then switch to mature view and watch every plant grow to full size.</p>
+            <a class="caps-link" href="#catalog">Browse the catalog</a>
+            <p class="caps-note">Captured in Verde Vision on Apple Vision Pro</p>
+        </div>
+      </article>
+      <article class="caps-detail" data-cap="lighting" data-state="day" hidden>
+        <figure class="caps-media">
+            <img src="assets/night/day.webp" srcset="assets/night/day-960.webp 960w, assets/night/day.webp 1920w" sizes="(max-width: 900px) 100vw, 1000px" width="1920" height="933" alt="A desert backyard designed in Verde Vision, in daylight" loading="lazy" decoding="async" />
+            <img class="caps-lit" src="assets/night/lit.webp" srcset="assets/night/lit-960.webp 960w, assets/night/lit.webp 1920w" sizes="(max-width: 900px) 100vw, 1000px" width="1920" height="933" alt="The same yard at night, the placed uplights and path lights on" loading="lazy" decoding="async" />
+        </figure>
+        <div class="caps-detail-copy">
+            <h3 id="caps-title-lighting">See it <em>lit up at night.</em></h3>
+            <p>Place uplights, path lights and floods, then flip the yard to night. Your client does it themselves: a thumbs-down for night, a thumbs-up for day.</p>
+            <div class="caps-toggle" role="group" aria-label="Time of day">
+              <button type="button" class="caps-toggle-btn is-on" data-state="day" aria-pressed="true">Day</button>
+              <button type="button" class="caps-toggle-btn" data-state="night" aria-pressed="false">Night</button>
+            </div>
+            <p class="caps-note">Captured in Verde Vision on Apple Vision Pro</p>
+        </div>
+      </article>
+      <article class="caps-detail is-photo" data-cap="furniture" hidden>
+        <figure class="caps-media">
+            <img src="assets/capabilities/card-furniture.webp" alt="" width="316" height="548" loading="lazy" decoding="async" />
+        </figure>
+        <div class="caps-detail-copy">
+            <h3 id="caps-title-furniture">Furnish the <em>outdoor room.</em></h3>
+            <p>Place sofas, dining tables, fire pits, grills and pergolas, so the client can picture where they'll actually sit and how much room is left around them.</p>
+            <p class="caps-note">Concept image</p>
+        </div>
+      </article>
+    </dialog>
+  </section>
+
+  <!-- FEATURES — how it works, as editorial statements that reveal
        on scroll. Text-forward and quiet; the plants get their moment in the
        Plant Library below. -->
   <section class="features" id="features" data-reveal-section>
@@ -520,7 +609,7 @@
     <div class="container">
       <div class="features-header">
         <div class="features-header-lede">
-          <div class="section-label reveal">what it does</div>
+          <div class="section-label reveal">how it works</div>
           <h2 class="reveal reveal-2">Everything you need to<br class="head-break" /> design with <em>confidence</em>.</h2>
         </div>
         <div class="features-header-desc reveal reveal-3">
@@ -557,19 +646,12 @@
         <li class="feature-row" data-feature-row>
           <span class="feature-row-num">04</span>
           <div class="feature-row-body">
-            <h3 class="feature-row-title"><span>Night mode and mature view</span></h3>
-            <p class="feature-row-copy">Place LED fixtures, then flip the yard to night and watch them shine across the plants. Switch to mature view and every plant grows to full size, so spacing and future scale are settled before anything goes in the ground.</p>
-          </div>
-        </li>
-        <li class="feature-row" data-feature-row>
-          <span class="feature-row-num">05</span>
-          <div class="feature-row-body">
             <h3 class="feature-row-title"><span>Hand your client the headset</span></h3>
             <p class="feature-row-copy">Give them the headset and tell them to give two thumbs up. They watch their yard grow to maturity right before their eyes. Tell them one thumbs down, and they see it lit up at night. No setup, no eye calibration, nothing to learn.</p>
           </div>
         </li>
         <li class="feature-row feature-row--plates" data-feature-row>
-          <span class="feature-row-num">06</span>
+          <span class="feature-row-num">05</span>
           <div class="feature-row-body">
             <h3 class="feature-row-title"><span>Pick up where you left off</span></h3>
             <p class="feature-row-copy">Three printed plates go up around the property - on a wall, a post, a fence, anything that won't move - and stay there. Weeks later, look at them through the headset and the whole design snaps back exactly where you left it - for you, or for the crew.</p>
@@ -580,89 +662,6 @@
           </figure>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <!-- NIGHT — the closing spread of "what it does": the lighting row above
-       becomes a demo. Copy left, the yard right in the same rounded window
-       the demo video uses. Day / Night are the app's own gestures (thumbs-up
-       / thumbs-down); Night crossfades straight from daylight to the lit yard,
-       and night falls on the section with it — paper to ink, cream type, a
-       sparse star field — ramping with the scroll so it gathers as you
-       approach and lifts as you leave. Plays once by itself as the section
-       enters. The day frame is a real capture from the headset (Gavin's own
-       design); the night frame is an AI night render of that same capture,
-       and the caption says so. -->
-  <section class="night" id="night" data-reveal-section>
-    <!-- the ink: state-gated (outer) → scroll-ramped (inner) → gradient + stars -->
-    <div class="night-ink" aria-hidden="true">
-      <div class="night-ink-in"><div class="night-ink-out">
-        <div class="night-sky">
-          <canvas class="night-stars night-stars-far" id="night-stars-far"></canvas>
-          <canvas class="night-stars night-stars-near" id="night-stars-near"></canvas>
-          <div class="night-breathers" id="night-breathers"></div>
-          <div class="night-glow" id="night-glow" aria-hidden="true"></div>
-          <canvas class="night-meteors" id="night-meteors" aria-hidden="true"></canvas>
-        </div>
-      </div></div>
-    </div>
-    <div class="container night-grid">
-      <div class="night-copy">
-        <div class="section-label reveal">night mode</div>
-        <h2 class="reveal reveal-2">Walk your yard during the day, <em>see it lit up at night.</em></h2>
-        <p class="night-sub reveal reveal-3">Lighting is one of the hardest things for people to visualize. A plan can show where the fixtures go, but not what the yard will look like at night. Now it's possible. Your client stands in their own yard and watches the lights come on.</p>
-        <p class="night-sub reveal reveal-3">And the best part: the client does it themselves. A thumbs-down takes the yard to night, a thumbs-up brings the daylight back.</p>
-        <div class="night-toggle reveal reveal-4" role="group" aria-label="Time of day">
-          <button type="button" class="night-btn is-on" data-state="day" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span>Day</span></button>
-          <button type="button" class="night-btn" data-state="night" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg><span>Night</span></button>
-        </div>
-        <p class="night-gesture reveal reveal-4">Thumbs-up and thumbs-down: the same two gestures in the headset.</p>
-      </div>
-
-      <figure class="night-figure reveal reveal-3">
-        <div class="night-window">
-          <div class="night-scene" id="night-scene" data-state="day">
-            <img class="night-frame night-day" src="assets/night/day.webp" srcset="assets/night/day-960.webp 960w, assets/night/day.webp 1920w" sizes="(max-width: 900px) 100vw, 60vw" width="1920" height="933" alt="A desert backyard designed in Verde Vision, seen through Apple Vision Pro in daylight" loading="lazy" decoding="async" />
-            <img class="night-frame night-lit" src="assets/night/lit.webp" srcset="assets/night/lit-960.webp 960w, assets/night/lit.webp 1920w" sizes="(max-width: 900px) 100vw, 60vw" width="1920" height="933" alt="The same yard at night, the placed uplights and path lights on" loading="lazy" decoding="async" />
-          </div>
-        </div>
-        <figcaption class="night-caption">
-          <span class="night-caption-time"><span class="nc-day">2:00 PM</span><span class="nc-night">9:00 PM</span></span>
-          <span class="night-caption-note"><span class="nc-day">Captured in Verde Vision on Apple Vision Pro</span><span class="nc-night">Night lighting rendered from the same capture</span></span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- POOLS — the pool builder, shown by a real capture from the headset:
-       an L-shaped pool laid out in the yard, then depth, a baja shelf, steps
-       and a raised hot tub, then finishes and water. Mirrors the night
-       spread (yard left this time, copy right). Silent, looping, and only
-       fetched / played while on screen (main.js). The clip is hosted on R2
-       beside the demo recording; the second <source> is a local copy for
-       previewing (assets/video is gitignored, so it 404s in production and
-       the browser just keeps the first). -->
-  <section class="pools" id="pools" data-reveal-section>
-    <div class="container pools-grid">
-      <figure class="pools-figure reveal reveal-3">
-        <div class="pools-window">
-          <video class="pools-video" id="pools-video" muted loop playsinline preload="none" poster="assets/img/pool-poster.jpg" aria-label="Designing an L-shaped pool with a baja shelf and hot tub in Verde Vision on Apple Vision Pro">
-            <source src="https://pub-cc7a1d5c152b4c65b070cb253d4e7fb8.r2.dev/pool-demo.mp4" type="video/mp4" />
-            <source src="assets/video/pool-demo.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <figcaption class="pools-caption">
-          <span class="pools-caption-steps"><span>Shape</span><span>Depth</span><span>Features</span><span>Finish</span></span>
-          <span>Captured in Verde Vision on Apple Vision Pro</span>
-        </figcaption>
-      </figure>
-
-      <div class="pools-copy">
-        <div class="section-label reveal">pools</div>
-        <h2 class="reveal reveal-2">Now with pools. <em>Built right where they'll go.</em></h2>
-        <p class="pools-sub reveal reveal-3">Lay the pool out in the actual yard. Pick a shape and stretch it to fit, set the depth, then add steps, a baja shelf and a raised hot tub.</p>
-        <p class="pools-sub reveal reveal-3">Choose the plaster, waterline tile and coping, and fill it with water. Your client walks the deck and looks into their pool before anyone breaks ground.</p>
-      </div>
     </div>
   </section>
 
@@ -762,7 +761,7 @@
     <div class="container">
       <div class="section-label reveal">pricing</div>
       <h2 class="reveal reveal-2">Pricing that <em>grows</em> with your firm.</h2>
-      <p class="section-intro reveal reveal-3">Every plan includes 3 designer seats plus a free owner account - four logins in all - and starts with a free 30-day trial. A guided walkthrough inside the app teaches the core loop in your first session. Cancel anytime.</p>
+      <p class="section-intro reveal reveal-3">One plan, everything in it: 3 designer seats plus a free owner account - four logins in all. It starts with a free 30-day trial. A guided walkthrough inside the app teaches the core loop in your first session. Cancel anytime.</p>
 
       <div class="billing-toggle reveal reveal-3" role="group" aria-label="Billing period">
         <button type="button" class="bt-opt selected" id="bt-monthly" aria-pressed="true">Monthly</button>
@@ -771,69 +770,8 @@
 
       <div class="pricing-cards reveal reveal-4">
 
-        <!-- Founding Partner -->
-        <article class="price-card featured">
-          <div class="price-crown price-crown--offer">
-            <span class="pc-main">40% off</span>
-            <span class="pc-meta">The Landscape Expo &middot; Nov 4-5</span>
-          </div>
-          <div class="price-body">
-            <h3 class="price-name">Founding Partner</h3>
-            <p class="price-desc">Everything in Standard, at a founding rate - and a hand in shaping where it goes next.</p>
-            <div class="price-amount">
-              <span class="price-currency">$</span><span class="price-num" data-monthly="180" data-annual="1,800">180</span>
-              <span class="price-period" data-monthly="/month" data-annual="/year">/month</span>
-            </div>
-            <p class="price-compare">
-              <span class="pc-was" data-monthly="$300/month" data-annual="$3,000/year">$300/month</span>
-              <span class="pc-save" data-monthly="Save $1,440 in year one" data-annual="Save $360 compared to monthly">Save $1,440 in year one</span>
-            </p>
-            <p class="price-seat" data-monthly="+ $30/mo per additional designer seat" data-annual="+ $30/mo per additional designer seat, prorated for the rest of your term">+ $30/mo per additional designer seat</p>
-            <ul class="price-perks">
-              <li>
-                <span class="pp-title">Everything in Standard</span>
-                <span class="pp-sub">Every feature, every plant, no limits.</span>
-              </li>
-              <li>
-                <span class="pp-title">40% off for a full year</span>
-                <span class="pp-sub">$180/mo instead of $300, and $30 per extra seat instead of $50.</span>
-              </li>
-              <li>
-                <span class="pp-title">Direct line to the founders</span>
-                <span class="pp-sub">Your feedback shapes what we build next.</span>
-              </li>
-              <li>
-                <span class="pp-title">Priority onboarding &amp; support</span>
-                <span class="pp-sub">We'll walk your firm through setup, and your questions come first.</span>
-              </li>
-            </ul>
-            <p class="price-trial"><span class="pt-check" aria-hidden="true">&#10003;</span> Free 30-day trial - cancel before day 30 and pay nothing</p>
-            <button type="button" class="btn-primary price-cta">Get Founding Pricing</button>
-            <p class="price-fine">Founding applications close December 2, 2026.</p>
-            <button type="button" class="price-details-toggle" aria-expanded="false" aria-controls="pd-founding">Full plan details <span class="pdt-chevron" aria-hidden="true"></span></button>
-            <div class="price-details" id="pd-founding">
-              <div class="pd-inner">
-                <h4>What's a designer seat?</h4>
-                <p>One seat is one designer's login - the Vision Pro app plus the client dashboard. Every plan includes 3 designer seats, and your owner account sits on top of those, so a plan covers four people in all.</p>
-                <h4>Additional seats</h4>
-                <p>$30/mo each at the founding rate - 40% off the standard $50. On annual plans, a seat added mid-year is prorated for the months left on your term, then renews at the full rate.</p>
-                <h4>After your first year</h4>
-                <p>Your plan rolls to the standard rate ($300/mo or $3,000/yr). You keep your seats, projects, and clients - nothing else changes.</p>
-                <h4>Free trial</h4>
-                <p>Every plan starts with a free 30-day trial. Cancel before day 30 and you won't be charged a cent.</p>
-                <h4>How to claim it</h4>
-                <p>Request founding pricing before December 2, 2026, then start your free 30-day trial to lock in the rate.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
         <!-- Standard -->
-        <article class="price-card">
-          <div class="price-crown price-crown--regular">
-            <span class="pc-main">Regular rate</span>
-            <span class="pc-meta">From Dec 2, 2026</span>
-          </div>
+        <article class="price-card featured">
           <div class="price-body">
             <h3 class="price-name">Standard</h3>
             <p class="price-desc">The full toolkit to design, visualize, and price a yard - for teams of any size.</p>
@@ -856,7 +794,6 @@
               <li>Mature-yard preview - the design fully grown</li>
             </ul>
             <p class="price-trial"><span class="pt-check" aria-hidden="true">&#10003;</span> Free 30-day trial - cancel before day 30 and pay nothing</p>
-            <p class="price-note">Standard signup opens December 2, 2026. Until then, founding pricing is the way in.</p>
             <button type="button" class="price-details-toggle" aria-expanded="false" aria-controls="pd-standard">Full plan details <span class="pdt-chevron" aria-hidden="true"></span></button>
             <div class="price-details" id="pd-standard">
               <div class="pd-inner">
@@ -873,40 +810,43 @@
           </div>
         </article>
 
-      </div>
+        <!-- Free-trial request: signup is by hand for now, so this emails us
+             (Formspree) and we set the account up. -->
+        <div class="apply-col">
+          <div class="apply-wrap" id="apply">
+            <h3 class="price-name">Start your free trial</h3>
+            <p class="apply-sub">Tell us about your firm and we'll email you to set up your account.</p>
+            <form class="apply-form" id="apply-form">
+              <input type="text" id="form-name" name="name" aria-label="Full name" placeholder="Full name" required />
+              <input type="text" id="form-company" name="company" aria-label="Company" placeholder="Company" required />
+              <input type="email" id="form-email" name="email" aria-label="Email address" placeholder="Email address" required />
+              <select id="form-designers" name="designers" aria-label="How many designers?" required>
+                <option value="" disabled selected>How many designers?</option>
+                <option>Just me</option>
+                <option>2&ndash;3</option>
+                <option>4&ndash;6</option>
+                <option>7+</option>
+              </select>
+              <select id="form-headset" name="headset" aria-label="Do you have an Apple Vision Pro?" required>
+                <option value="" disabled selected>Do you have an Apple Vision Pro?</option>
+                <option>Yes</option>
+                <option>Not yet</option>
+              </select>
+              <textarea id="form-note" name="note" aria-label="Anything you'd like us to know? (optional)" placeholder="Anything you'd like us to know? (optional)" rows="3"></textarea>
+              <button type="submit" class="btn-primary" id="confirm-btn">Request Free Trial</button>
+            </form>
+            <p class="apply-demo-note">Rather see it running first? <a href="mailto:demos@useverdevision.com">Book a live demo</a> - we'll bring the headset.</p>
+          </div>
 
-      <!-- Application form -->
-      <div class="apply-wrap reveal reveal-5" id="apply">
-        <p class="booking-col-label">Founding Partner <span>Program</span></p>
-        <p class="apply-sub">Tell us about your firm and we'll confirm your founding rate by email - then your free 30-day trial locks it in.</p>
-        <form class="apply-form" id="apply-form">
-          <input type="text" id="form-name" name="name" aria-label="Full name" placeholder="Full name" required />
-          <input type="text" id="form-company" name="company" aria-label="Company" placeholder="Company" required />
-          <input type="email" id="form-email" name="email" aria-label="Email address" placeholder="Email address" required />
-          <select id="form-designers" name="designers" aria-label="How many designers?" required>
-            <option value="" disabled selected>How many designers?</option>
-            <option>Just me</option>
-            <option>2&ndash;3</option>
-            <option>4&ndash;6</option>
-            <option>7+</option>
-          </select>
-          <select id="form-headset" name="headset" aria-label="Do you have an Apple Vision Pro?" required>
-            <option value="" disabled selected>Do you have an Apple Vision Pro?</option>
-            <option>Yes</option>
-            <option>Not yet</option>
-          </select>
-          <textarea id="form-note" name="note" aria-label="Anything you'd like us to know? (optional)" placeholder="Anything you'd like us to know? (optional)" rows="3"></textarea>
-          <button type="submit" class="btn-primary" id="confirm-btn">Request Founding Pricing</button>
-        </form>
-        <p class="apply-demo-note">Rather see it running first? <a href="mailto:demos@useverdevision.com">Book a live demo</a> - we'll bring the headset.</p>
-      </div>
+          <!-- Confirmation — tabindex so main.js can move focus here after submit -->
+          <div class="booking-confirmation" id="apply-confirmation" tabindex="-1">
+            <div class="confirm-icon">&#10003;</div>
+            <h3>Request received!</h3>
+            <p id="confirm-details"></p>
+            <p class="confirm-sub">We'll be in touch by email shortly.</p>
+          </div>
+        </div>
 
-      <!-- Confirmation — tabindex so main.js can move focus here after submit -->
-      <div class="booking-confirmation" id="apply-confirmation" tabindex="-1">
-        <div class="confirm-icon">&#10003;</div>
-        <h3>Request received!</h3>
-        <p id="confirm-details"></p>
-        <p class="confirm-sub">We'll be in touch by email shortly.</p>
       </div>
 
     </div>
@@ -919,9 +859,9 @@
     <div class="container closing-top">
       <div class="section-label reveal">ready when you are</div>
       <h2 class="reveal reveal-2">Your yard won't <em>design</em> itself.</h2>
-      <p class="closing-sub reveal reveal-3">Founding pricing runs through December 2. See it live in Anaheim, or we'll bring the headset to you.</p>
+      <p class="closing-sub reveal reveal-3">Start with a free 30-day trial, or we'll bring the headset to you.</p>
       <div class="closing-actions reveal reveal-3">
-        <a href="#pricing" class="btn-paper">Get Founding Pricing</a>
+        <a href="#pricing" class="btn-paper">Start Free Trial</a>
         <a href="mailto:demos@useverdevision.com?subject=Live%20demo%20request" class="btn-ghost">Book a live demo</a>
       </div>
     </div>
@@ -945,8 +885,7 @@
           <p class="footer-col-title">Product</p>
           <ul>
             <li><a href="#in-action">See it in action</a></li>
-            <li><a href="#night">Night mode</a></li>
-            <li><a href="#pools">Pools</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
             <li><a href="#why">Why it wins</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#catalog">Catalog</a></li>
@@ -963,11 +902,6 @@
             <li><a href="terms.html">Terms of service</a></li>
           </ul>
         </div>
-        <div class="footer-col footer-expo">
-          <p class="footer-col-title">See it live</p>
-          <p class="footer-expo-name">The Landscape Expo</p>
-          <p class="footer-expo-meta">Anaheim, California<br />November 4&ndash;5, 2026</p>
-        </div>
       </div>
       <div class="container footer-bottom">
         <span>&copy; 2026 Verde Vision LLC &middot; Cave Creek, Arizona</span>
@@ -976,7 +910,7 @@
     </footer>
   </section>
 
-  <script src="main.js?v=110"></script>
+  <script src="main.js?v=111"></script>
 
 </body>
 </html>
