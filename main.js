@@ -877,7 +877,7 @@ applyForm?.addEventListener('submit', async (e) => {
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     observer.disconnect();
-    sceneReady.then(() => import('./playground-dist/yard.js?v=3')).catch(error => {
+    sceneReady.then(() => import('./playground-dist/yard.js?v=4')).catch(error => {
       console.error(error);
       root.closest('.yard-track').classList.add('editing');
       root.textContent = 'The sample yard could not load. Please refresh to try again.';

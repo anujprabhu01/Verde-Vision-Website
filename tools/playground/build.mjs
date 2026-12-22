@@ -47,7 +47,9 @@ const embed = {
             const host=wrap.closest('.yard-view');
             const entrance=host.entrance;
             let eligible=false;
-            let intro=!!entrance && !entrance.finished && !reducedMotion;
+            // Phones start with static meshes and the saved camera. Never queue
+            // the construction or initial plant growth on these devices.
+            let intro=!mobileYard && !!entrance && !entrance.finished && !reducedMotion;
             if(intro){
               cam.waiting=true;
               growth.yard={start:Infinity};
@@ -71,6 +73,10 @@ const embed = {
           change(
             'const sh = shiftRef.current;',
             `
+            if(mobileYard && entrance && !entrance.finished){
+              const layer = glLayerRef.current?.layer;
+              if (isLight(layer) && layer.ready) entrance.finish();
+            }
             if(intro){
               const age = tick - (growth.yard?.start ?? Infinity);
               const t = entrance.finished ? 1 : clamp(age / 1650,0,1);
