@@ -2955,3 +2955,6 @@ html.card-open .catalog-track { animation-play-state: paused !important; }
   .hero .hero-actions { gap: 10px }
   .hero-actions .btn-primary, .hero-actions .btn-secondary { padding-block: 12px }
 }
+
+.yard-error { height:100%; display:grid; place-content:center; justify-items:center; gap:14px; padding:24px; text-align:center }
+.yard-error button { padding:10px 20px; background:var(--accent-dim); color:white }

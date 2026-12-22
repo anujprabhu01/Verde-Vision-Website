@@ -5,9 +5,7 @@ import { LivingBlueprint } from '@/lib/viewer/LivingBlueprint'
 import { allowed, catalog, pool, item } from './sample'
 
 import websiteYard from './website-yard.json'
-// Use the dashboard's canvas renderer on phones and tablets. Pick once
-// so rotation doesn't recreate the viewer or discard edits.
-const compact = matchMedia('(max-width: 900px), (pointer: coarse)').matches
+
 const demo = window.websiteScene
 const scene = demo || websiteYard
 const sample = scene.project
@@ -154,7 +152,7 @@ function Yard() {
       <div ref={frame} className="yard-view">
         <LivingBlueprint
           key={version}
-          renderer={compact ? 'canvas' : 'webgl'}
+          renderer="webgl"
           project={project}
           projectName={project.projectName}
           showPrices={false}
@@ -292,4 +290,18 @@ function Yard() {
     </div>
   )
 }
-createRoot(document.querySelector('#yard-root')).render(<Yard />)
+const container = document.querySelector('#yard-root')
+const root = createRoot(container)
+function start() {
+  container.closest('.yard').classList.add('building')
+  root.render(<Yard />)
+}
+container.addEventListener('yard-unavailable', () => {
+  root.render(
+    <div className="yard-error" role="status">
+      <span>The 3D yard couldn’t start on this device.</span>
+      <button type="button" onClick={start}>Try again</button>
+    </div>,
+  )
+})
+start()
