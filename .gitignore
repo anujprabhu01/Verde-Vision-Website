@@ -1,3 +1,15 @@
 *.mov
 *.mp4
 .DS_Store
+
+# Short, muted showcase previews
+!assets/capabilities/plants.mp4
+!assets/capabilities/lighting.mp4
+
+/tools/playground/node_modules/
+/playground-dist/*
+!/playground-dist/yard.js
+!/playground-dist/plants/
+!/playground-dist/materials/
+!assets/capabilities/garden-pool.mp4
+!assets/capabilities/garden-pool-mobile.mp4

@@ -141,10 +141,10 @@
        underneath is ever shown unstyled. -->
   <link id="app-fonts" rel="stylesheet" media="print" onload="this.media='all'"
         href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap" />
-  <link id="app-css" rel="stylesheet" media="print" onload="this.media='all'" href="styles.css?v=152" />
+  <link id="app-css" rel="stylesheet" media="print" onload="this.media='all'" href="styles.css?v=182" />
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist+Mono:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="styles.css?v=152" />
+    <link rel="stylesheet" href="styles.css?v=182" />
   </noscript>
 </head>
 <body>
@@ -165,7 +165,8 @@
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       // SWEEP is the guaranteed 0→99 performance every visit, cache or not;
       // MAX caps a stalled network so nobody stares at 99% forever.
-      const SWEEP = reduce ? 300 : 2000;
+      const mobile = matchMedia('(max-width: 900px)').matches;
+      const SWEEP = reduce ? 300 : (mobile ? 700 : 2000);
       const MAX = reduce ? 2500 : 6500;
 
       // The cover may not dissolve until everything visible in the opening
@@ -247,9 +248,10 @@
       <span class="nav-toggle-bar"></span>
     </button>
     <div class="nav-links" id="nav-links">
-      <a href="#why" class="nav-link">Why It Wins</a>
       <a href="#capabilities" class="nav-link">Capabilities</a>
+      <a href="#why" class="nav-link">Why It Wins</a>
       <a href="#features" class="nav-link">Features</a>
+      <a href="#catalog" class="nav-link">Library</a>
       <a href="https://dashboard.useverdevision.com" class="nav-link">Log In</a>
       <a href="#pricing" class="nav-cta">Start Free Trial</a>
     </div>
@@ -273,10 +275,10 @@
 
         <div class="hero-actions hero-anim hero-anim-5">
           <a href="#pricing" class="btn-primary">See Pricing &rarr;</a>
-          <a href="#in-action" class="btn-secondary">
+          <button type="button" class="btn-secondary caps-overview" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             Watch It in Action
-          </a>
+          </button>
         </div>
 
         <p class="hero-trust hero-anim hero-anim-5">
@@ -392,104 +394,51 @@
     </div>
   </section>
 
-  <!-- SEE IT IN ACTION — through the lens of a Vision Pro -->
-  <section class="in-action" id="in-action" data-reveal-section>
-    <div class="container">
-      <div class="action-header">
-        <div class="section-label reveal">see it in action</div>
-        <h2 class="reveal reveal-2 action-headline">A real session, in a real <em>yard</em>.</h2>
+  <div class="journey">
+    <div class="yard-track">
+    <section id="in-action" class="yard building" aria-labelledby="yard-title">
+      <div id="yard-root"><p role="status">Loading the sample yard…</p></div>
+      <div class="yard-title">
+        <p class="journey-step"><b>Step 01</b> of 03</p>
+        <h2 id="yard-title">Design at your desk <br /><em>or on site.</em></h2>
+        <p>In the dashboard, trace your property over a satellite image or upload an existing plan. You can also design the entire yard on site in Apple Vision Pro.</p>
+        <p class="viewer-note"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Real 3D Dashboard Sample.</p>
       </div>
+    </section>
     </div>
-
-    <div class="ia-stage reveal reveal-4">
-      <div class="ia-window">
-<div class="ia-video-frame">
-          <!-- No autoplay/preload: the 18MB file starts downloading only when
-               main.js sees the section scroll into view and calls play().
-               No `muted` here on purpose - the clip runs with its sound up,
-               so main.js asks for audible playback first and only drops to
-               silent if the browser refuses it. -->
-          <video class="ia-video" id="demo-video" loop playsinline preload="none" poster="assets/img/demo-poster.jpg">
-            <source src="https://pub-cc7a1d5c152b4c65b070cb253d4e7fb8.r2.dev/DemoRecording_v3.mp4" type="video/mp4" />
-            Your browser doesn't support embedded video.
-          </video>
-        </div>
+    <section class="align-yard">
+      <div>
+        <p class="journey-step"><b>Step 02</b> of 03</p>
+        <h2>Align the design <em>on site.</em></h2>
+        <p>First, mount three alignment plates around the yard. Each plate has a magnetic backing, so choose fixed surfaces that hold a magnet, like the steel cover of an electrical panel or the side of an outdoor AC unit.</p>
+        <p>Then open your design in Apple Vision Pro. Walk to two corners of the house and mark each one to line up the design with the actual yard.</p>
       </div>
-    </div>
-
-    <div class="container">
-      <div class="ia-bar">
-        <p class="ia-meta-l ia-place"><span class="ia-seg"><b>Rio Verde, Arizona</b><span class="ia-place-sep">&middot;</span></span><span class="ia-seg">captured on Apple Vision Pro<span class="ia-place-sep">&middot;</span></span><span class="ia-seg">unedited</span></p>
-
-        <div class="action-progress" id="action-progress" role="slider" aria-label="Seek video" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="action-progress-track" aria-hidden="true"></div>
-          <div class="action-progress-bar" id="action-progress-bar"></div>
-          <div class="action-progress-knob" id="action-progress-knob" aria-hidden="true"></div>
-        </div>
-
-        <div class="ia-meta-r">
-          <span class="ia-time">
-            <span id="action-runtime">00:00</span><span class="caption-time-sep">/</span><span id="action-duration">--:--</span>
-          </span>
-          <div class="action-controls-cluster">
-            <button class="action-ctl" id="demo-video-restart" aria-label="Restart video" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="1 4 1 10 7 10"/>
-                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
-              </svg>
-            </button>
-            <button class="action-ctl demo-video-mute is-unmuted" id="demo-video-mute" aria-label="Mute video" type="button">
-              <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                <line x1="23" y1="9" x2="17" y2="15"/>
-                <line x1="17" y1="9" x2="23" y2="15"/>
-              </svg>
-              <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
-              </svg>
-            </button>
-          </div>
-        </div>
+      <div class="survey"><span aria-hidden="true"></span><img loading="lazy" src="assets/plates/plate-b.webp" alt="Verde Vision alignment plate B" /></div>
+    </section>
+    <section class="walk-yard" id="walkthrough">
+      <video muted loop playsinline preload="none" poster="assets/capabilities/garden.jpg" aria-label="Pool, plant growth and lighting recorded on Apple Vision Pro">
+        <source media="(max-width: 900px)" src="assets/capabilities/garden-pool-mobile.mp4" type="video/mp4">
+        <source src="assets/capabilities/garden-pool.mp4" type="video/mp4">
+      </video>
+      <div>
+        <p class="journey-step"><b>Step 03</b> of 03</p>
+        <h2>Experience your design<br />in the <em>actual yard.</em></h2>
+        <p>With Apple Vision Pro, your client can walk the design at full scale, see plants grow to maturity and preview the lighting after dark.</p>
       </div>
-    </div>
-  </section>
-  <!-- WHY IT WINS — an interactive topographic field. A dense contour map
-       fills the section; the cursor raises a soft dome under the pointer.
-       Five bubbles float over it, each holding a problem; on hover/focus a
-       bubble grows and reveals the solution inside it, while the surrounding
-       contours bulge outward around it — terrain rising under a fingertip. -->
-  <section class="why" id="why">
-    <canvas class="why-topo" id="why-topo" aria-hidden="true"></canvas>
-
-    <div class="why-head">
-      <div class="section-label">why it wins</div>
-      <h2>Five familiar problems.<br /><em>Five real fixes.</em></h2>
-    </div>
-
-    <div class="why-bubbles">
-      <button type="button" class="why-bubble why-b1">
-        <span class="why-bubble-problem">Concepts take days</span>
-        <span class="why-bubble-solution">Done faster than ever.</span>
+      <small>Captured on Apple Vision Pro</small>
+      <button class="walk-toggle" aria-label="Play headset walkthrough">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path class="walk-start" d="M6 3 21 12 6 21Z"/>
+          <path class="walk-pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/>
+        </svg>
       </button>
-      <button type="button" class="why-bubble why-b2">
-        <span class="why-bubble-problem">They can&rsquo;t picture it</span>
-        <span class="why-bubble-solution">Show them at full scale.</span>
-      </button>
-      <button type="button" class="why-bubble why-b3">
-        <span class="why-bubble-problem">Revisions drag on</span>
-        <span class="why-bubble-solution">Change it while they watch.</span>
-      </button>
-      <button type="button" class="why-bubble why-b4">
-        <span class="why-bubble-problem">&ldquo;How much?&rdquo;</span>
-        <span class="why-bubble-solution">Show them your real prices, live.</span>
-      </button>
-      <button type="button" class="why-bubble why-b5">
-        <span class="why-bubble-problem">The crew guesses</span>
-        <span class="why-bubble-solution">Hand them the headset.</span>
-      </button>
-    </div>
-  </section>
+      <button class="walk-full">Open video ↗</button>
+    </section>
+    <dialog id="overview-dialog" aria-label="A real session in Rio Verde, Arizona">
+      <button type="button" aria-label="Close">×</button>
+      <video controls playsinline preload="none" poster="assets/img/demo-poster.jpg" src="https://pub-cc7a1d5c152b4c65b070cb253d4e7fb8.r2.dev/DemoRecording_v3.mp4"></video>
+    </dialog>
+  </div>
 
   <!-- CAPABILITIES — the whole yard as five tall photo cards. The card photos
        are concept images; each card opens a dialog with the real headset
@@ -497,8 +446,11 @@
        labelled as a concept image, until captures exist. Replaced the separate
        Night and Pools spreads. -->
   <section class="caps" id="capabilities" data-reveal-section>
+    <div class="caps-divider" data-reveal-section aria-hidden="true">
+      <img src="assets/img/logo-512.webp?v=2" width="512" height="512" alt="" />
+    </div>
     <div class="caps-head">
-      <h2 class="reveal">Design the entire backyard.</h2>
+      <h2 class="reveal">The elements of a complete yard.</h2>
       <a class="caps-demo reveal reveal-2" href="#in-action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Watch demo</a>
     </div>
     <ul class="caps-cards reveal reveal-3" id="caps-cards">
@@ -592,6 +544,43 @@
     </dialog>
   </section>
 
+  <!-- WHY IT WINS — an interactive topographic field. A dense contour map
+       fills the section; the cursor raises a soft dome under the pointer.
+       Five bubbles float over it, each holding a problem; on hover/focus a
+       bubble grows and reveals the solution inside it, while the surrounding
+       contours bulge outward around it — terrain rising under a fingertip. -->
+  <section class="why" id="why">
+    <canvas class="why-topo" id="why-topo" aria-hidden="true"></canvas>
+
+    <div class="why-head">
+      <div class="section-label">why it wins</div>
+      <h2>Five familiar problems.<br /><em>Five real fixes.</em></h2>
+    </div>
+
+    <div class="why-bubbles">
+      <button type="button" class="why-bubble why-b1">
+        <span class="why-bubble-problem">Concepts take days</span>
+        <span class="why-bubble-solution">Done faster than ever.</span>
+      </button>
+      <button type="button" class="why-bubble why-b2">
+        <span class="why-bubble-problem">They can&rsquo;t picture it</span>
+        <span class="why-bubble-solution">Show them at full scale.</span>
+      </button>
+      <button type="button" class="why-bubble why-b3">
+        <span class="why-bubble-problem">Revisions drag on</span>
+        <span class="why-bubble-solution">Change it while they watch.</span>
+      </button>
+      <button type="button" class="why-bubble why-b4">
+        <span class="why-bubble-problem">&ldquo;How much?&rdquo;</span>
+        <span class="why-bubble-solution">Show them your real prices, live.</span>
+      </button>
+      <button type="button" class="why-bubble why-b5">
+        <span class="why-bubble-problem">The crew guesses</span>
+        <span class="why-bubble-solution">Hand them the headset.</span>
+      </button>
+    </div>
+  </section>
+
   <!-- FEATURES — how it works, as editorial statements that reveal
        on scroll. Text-forward and quiet; the plants get their moment in the
        Plant Library below. -->
@@ -654,7 +643,7 @@
           <span class="feature-row-num">05</span>
           <div class="feature-row-body">
             <h3 class="feature-row-title"><span>Pick up where you left off</span></h3>
-            <p class="feature-row-copy">Three printed plates go up around the property - on a wall, a post, a fence, anything that won't move - and stay there. Weeks later, look at them through the headset and the whole design snaps back exactly where you left it - for you, or for the crew.</p>
+            <p class="feature-row-copy">Leave the three magnet-backed alignment plates in place. When you or your crew return, look at the plates through the headset to bring the design back into alignment.</p>
           </div>
           <!-- The one row that carries an image: plate B itself, the real print. -->
           <figure class="plate-figure">
@@ -670,12 +659,12 @@
   <section class="catalog" id="catalog" data-reveal-section>
     <div class="container">
       <div class="catalog-header">
-        <div class="section-label reveal">the catalog</div>
+        <div class="section-label reveal">plant library</div>
         <h2 class="reveal reveal-2">A library of the Desert Southwest that <em>keeps growing</em>.</h2>
-        <p class="section-intro reveal reveal-3">We scan real plants whenever we can so that there's no confusion for the client about what it will look like planted. The ones too big or too leafy to scan - most trees - we model in 3D. The catalog keeps growing, Desert Southwest first and other regions next. Every tile shown below is a render straight from the app.</p>
+        <p class="section-intro reveal reveal-3">Select a plant to see how large it grows and how much sun and water it needs.</p>
       </div>
       <ul class="catalog-cats reveal reveal-3" aria-label="Catalog categories">
-        <li>Trees</li><li>Shrubs</li><li>Cacti &amp; agaves</li><li>Lighting</li><li>Accents</li><li>Boulders</li>
+        <li>Trees</li><li>Shrubs</li><li>Cacti &amp; agaves</li><li>Accents</li>
       </ul>
     </div>
 
@@ -685,12 +674,10 @@
         <ul class="catalog-track" data-marquee-track>
           <li class="cat-tile" data-plant="blue-palo-verde"><span class="cat-shot"><img src="assets/catalog/blue-palo-verde.webp" alt="Blue Palo Verde" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Blue Palo Verde</span><span class="cat-kind">Tree</span><button type="button" class="cat-more" aria-label="About Blue Palo Verde"></button></li>
           <li class="cat-tile" data-plant="honey-mesquite"><span class="cat-shot"><img src="assets/catalog/honey-mesquite.webp" alt="Honey Mesquite" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Honey Mesquite</span><span class="cat-kind">Tree</span><button type="button" class="cat-more" aria-label="About Honey Mesquite"></button></li>
-          <li class="cat-tile" data-plant="path-light"><span class="cat-shot"><img src="assets/catalog/path-light.webp" alt="Path Light" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Path Light</span><span class="cat-kind">Lighting</span><button type="button" class="cat-more" aria-label="About Path Light"></button></li>
           <li class="cat-tile" data-plant="texas-ebony"><span class="cat-shot"><img src="assets/catalog/texas-ebony.webp" alt="Texas Ebony" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Texas Ebony</span><span class="cat-kind">Tree</span><button type="button" class="cat-more" aria-label="About Texas Ebony"></button></li>
           <li class="cat-tile" data-plant="mulga"><span class="cat-shot"><img src="assets/catalog/mulga.webp" alt="Mulga" width="320" height="320" loading="lazy" decoding="async" /><span class="cat-new">New</span></span><span class="cat-name">Mulga</span><span class="cat-kind">Tree</span><button type="button" class="cat-more" aria-label="About Mulga"></button></li>
           <li class="cat-tile" data-plant="chaste-tree"><span class="cat-shot"><img src="assets/catalog/chaste-tree.webp" alt="Chaste Tree" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Chaste Tree</span><span class="cat-kind">Tree</span><button type="button" class="cat-more" aria-label="About Chaste Tree"></button></li>
           <li class="cat-tile" data-plant="orange-tree"><span class="cat-shot"><img src="assets/catalog/orange-tree.webp" alt="Orange Tree" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Orange Tree</span><span class="cat-kind">Tree</span><button type="button" class="cat-more" aria-label="About Orange Tree"></button></li>
-          <li class="cat-tile" data-plant="arizona-boulder"><span class="cat-shot"><img src="assets/catalog/az-boulder.webp" alt="Arizona Boulder" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Arizona Boulder</span><span class="cat-kind">Boulder</span><button type="button" class="cat-more" aria-label="About Arizona Boulder"></button></li>
           <li class="cat-tile" data-plant="texas-sage"><span class="cat-shot"><img src="assets/catalog/texas-sage.webp" alt="Texas Sage" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Texas Sage</span><span class="cat-kind">Shrub</span><button type="button" class="cat-more" aria-label="About Texas Sage"></button></li>
           <li class="cat-tile" data-plant="green-hopseed"><span class="cat-shot"><img src="assets/catalog/green-hopseed.webp" alt="Green Hopseed" width="320" height="320" loading="lazy" decoding="async" /><span class="cat-new">New</span></span><span class="cat-name">Green Hopseed</span><span class="cat-kind">Shrub</span><button type="button" class="cat-more" aria-label="About Green Hopseed"></button></li>
           <li class="cat-tile" data-plant="jojoba"><span class="cat-shot"><img src="assets/catalog/jojoba.webp" alt="Jojoba" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Jojoba</span><span class="cat-kind">Shrub</span><button type="button" class="cat-more" aria-label="About Jojoba"></button></li>
@@ -704,7 +691,6 @@
           <li class="cat-tile" data-plant="organ-pipe"><span class="cat-shot"><img src="assets/catalog/organ-pipe-cactus.webp" alt="Organ Pipe" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Organ Pipe</span><span class="cat-kind">Cactus</span><button type="button" class="cat-more" aria-label="About Organ Pipe"></button></li>
           <li class="cat-tile" data-plant="totem-pole"><span class="cat-shot"><img src="assets/catalog/totem-pole-cactus.webp" alt="Totem Pole" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Totem Pole</span><span class="cat-kind">Cactus</span><button type="button" class="cat-more" aria-label="About Totem Pole"></button></li>
           <li class="cat-tile" data-plant="mexican-fence-post"><span class="cat-shot"><img src="assets/catalog/mexican-fence-post.webp" alt="Mexican Fence Post" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Mexican Fence Post</span><span class="cat-kind">Cactus</span><button type="button" class="cat-more" aria-label="About Mexican Fence Post"></button></li>
-          <li class="cat-tile" data-plant="uplight"><span class="cat-shot"><img src="assets/catalog/uplight.webp" alt="Uplight" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Uplight</span><span class="cat-kind">Lighting</span><button type="button" class="cat-more" aria-label="About Uplight"></button></li>
           <li class="cat-tile" data-plant="argentine-toothpick"><span class="cat-shot"><img src="assets/catalog/argentine-toothpick.webp" alt="Argentine Toothpick" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Argentine Toothpick</span><span class="cat-kind">Cactus</span><button type="button" class="cat-more" aria-label="About Argentine Toothpick"></button></li>
           <li class="cat-tile" data-plant="golden-barrel"><span class="cat-shot"><img src="assets/catalog/golden-barrel.webp" alt="Golden Barrel" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Golden Barrel</span><span class="cat-kind">Cactus</span><button type="button" class="cat-more" aria-label="About Golden Barrel"></button></li>
           <li class="cat-tile" data-plant="fire-barrel"><span class="cat-shot"><img src="assets/catalog/fire-barrel.webp" alt="Fire Barrel" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Fire Barrel</span><span class="cat-kind">Cactus</span><button type="button" class="cat-more" aria-label="About Fire Barrel"></button></li>
@@ -719,7 +705,6 @@
         <ul class="catalog-track" data-marquee-track>
           <li class="cat-tile" data-plant="desert-spoon"><span class="cat-shot"><img src="assets/catalog/desert-spoon.webp" alt="Desert Spoon" width="320" height="320" loading="lazy" decoding="async" /><span class="cat-new">New</span></span><span class="cat-name">Desert Spoon</span><span class="cat-kind">Accent</span><button type="button" class="cat-more" aria-label="About Desert Spoon"></button></li>
           <li class="cat-tile" data-plant="red-yucca"><span class="cat-shot"><img src="assets/catalog/red-yucca.webp" alt="Red Yucca" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Red Yucca</span><span class="cat-kind">Accent</span><button type="button" class="cat-more" aria-label="About Red Yucca"></button></li>
-          <li class="cat-tile" data-plant="flood-light"><span class="cat-shot"><img src="assets/catalog/flood-light.webp" alt="Flood Light" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Flood Light</span><span class="cat-kind">Lighting</span><button type="button" class="cat-more" aria-label="About Flood Light"></button></li>
           <li class="cat-tile" data-plant="beaked-yucca"><span class="cat-shot"><img src="assets/catalog/beaked-yucca.webp" alt="Beaked Yucca" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Beaked Yucca</span><span class="cat-kind">Yucca</span><button type="button" class="cat-more" aria-label="About Beaked Yucca"></button></li>
           <li class="cat-tile" data-plant="aloe-vera"><span class="cat-shot"><img src="assets/catalog/aloe-vera.webp" alt="Aloe Vera" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Aloe Vera</span><span class="cat-kind">Succulent</span><button type="button" class="cat-more" aria-label="About Aloe Vera"></button></li>
           <li class="cat-tile" data-plant="purple-lantana"><span class="cat-shot"><img src="assets/catalog/purple-lantana.webp" alt="Purple Lantana" width="320" height="320" loading="lazy" decoding="async" /></span><span class="cat-name">Purple Lantana</span><span class="cat-kind">Groundcover</span><button type="button" class="cat-more" aria-label="About Purple Lantana"></button></li>
@@ -743,7 +728,7 @@
         <button type="button" class="pc-close" aria-label="Close">&times;</button>
         <figure class="pc-figure"><img id="pc-img" alt="" width="320" height="320" decoding="async" /></figure>
         <div class="pc-body" id="pc-body">
-          <p class="pc-eyebrow"><span class="pc-kind" id="pc-kind"></span><span class="pc-made" id="pc-made" hidden></span></p>
+          <p class="pc-eyebrow"><span class="pc-kind" id="pc-kind"></span></p>
           <h3 class="pc-name" id="pc-name"></h3>
           <p class="pc-botanical" id="pc-botanical" hidden></p>
           <dl class="pc-facts" id="pc-facts"></dl>
@@ -884,11 +869,10 @@
         <div class="footer-col">
           <p class="footer-col-title">Product</p>
           <ul>
-            <li><a href="#in-action">See it in action</a></li>
             <li><a href="#capabilities">Capabilities</a></li>
             <li><a href="#why">Why it wins</a></li>
             <li><a href="#features">Features</a></li>
-            <li><a href="#catalog">Catalog</a></li>
+            <li><a href="#catalog">Plant library</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="https://dashboard.useverdevision.com">Log in</a></li>
           </ul>
@@ -910,7 +894,7 @@
     </footer>
   </section>
 
-  <script src="main.js?v=111"></script>
+  <script src="main.js?v=126"></script>
 
 </body>
 </html>

@@ -294,167 +294,6 @@ if (reduceMotion) {
 // through — see styles.css. No IntersectionObserver needed.
 
 
-// ── Demo video: sound-on playback, mute / restart / timecode / scrubber ──
-const muteBtn = document.getElementById('demo-video-mute');
-const demoVideo = document.getElementById('demo-video');
-const restartBtn = document.getElementById('demo-video-restart');
-const actionRuntime = document.getElementById('action-runtime');
-const actionDuration = document.getElementById('action-duration');
-const actionProgress = document.getElementById('action-progress');
-const actionProgressBar = document.getElementById('action-progress-bar');
-const actionProgressKnob = document.getElementById('action-progress-knob');
-
-const pad2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
-const fmtMMSS = (s) => {
-  if (!isFinite(s) || s < 0) s = 0;
-  return `${pad2(s / 60)}:${pad2(s % 60)}`;
-};
-
-// The clip runs with its sound up. Every browser gates audible playback
-// behind a user gesture, so the play path is: ask for sound, fall back to
-// silent if that is refused, and raise the sound on the visitor's first
-// click, tap or keypress. The button stays — it just starts as "Mute".
-let silencedByVisitor = false;   // true only once the visitor hits the button
-
-const syncMuteBtn = () => {
-  if (!muteBtn || !demoVideo) return;
-  muteBtn.classList.toggle('is-unmuted', !demoVideo.muted);
-  muteBtn.setAttribute('aria-label', demoVideo.muted ? 'Unmute video' : 'Mute video');
-};
-
-const dropGestureWatch = () => {
-  document.removeEventListener('pointerdown', liftMute, true);
-  document.removeEventListener('keydown', liftMute, true);
-  document.removeEventListener('touchend', liftMute, true);
-};
-
-function liftMute(e) {
-  // The mute button speaks for itself — don't pre-empt its own click, or a
-  // visitor reaching for "unmute" would land on "mute" instead.
-  if (e && e.target && e.target.closest && e.target.closest('#demo-video-mute')) return;
-  dropGestureWatch();
-  if (silencedByVisitor || !demoVideo) return;
-  demoVideo.muted = false;
-}
-
-const watchForGesture = () => {
-  // Capture phase: the sound comes up on the way down to whatever was clicked.
-  document.addEventListener('pointerdown', liftMute, true);
-  document.addEventListener('keydown', liftMute, true);
-  document.addEventListener('touchend', liftMute, true);
-};
-
-const playWithSound = () => {
-  if (!demoVideo) return;
-  if (!silencedByVisitor) demoVideo.muted = false;
-  const p = demoVideo.play();
-  if (p && typeof p.catch === 'function') {
-    p.catch(() => {
-      // Autoplay policy said no sound yet. Run it silent and wait for the
-      // first gesture anywhere on the page to turn the sound up.
-      demoVideo.muted = true;
-      watchForGesture();
-      const q = demoVideo.play();
-      if (q && typeof q.catch === 'function') q.catch(() => {});
-    });
-  }
-};
-
-if (muteBtn && demoVideo) {
-  muteBtn.addEventListener('click', () => {
-    demoVideo.muted = !demoVideo.muted;
-    silencedByVisitor = demoVideo.muted;   // a deliberate silence stays silent
-    if (!demoVideo.muted) dropGestureWatch();
-    syncMuteBtn();
-  });
-  // Keeps the icon honest however the mute state got there — button, gesture,
-  // or the autoplay fallback.
-  demoVideo.addEventListener('volumechange', syncMuteBtn);
-  syncMuteBtn();
-}
-
-if (restartBtn && demoVideo) {
-  restartBtn.addEventListener('click', () => {
-    demoVideo.currentTime = 0;
-    playWithSound();
-  });
-}
-
-if (demoVideo) {
-  // The video has no autoplay and preload="none" — nothing downloads until
-  // the section scrolls into view. Play while visible, pause when it leaves
-  // so it isn't looping (and decoding) off-screen for the whole session.
-  // Entries can arrive batched (oldest first) — only the newest one is the
-  // current state.
-  let videoInView = false;
-  const videoObserver = new IntersectionObserver((entries) => {
-    videoInView = entries[entries.length - 1].isIntersecting;
-    if (videoInView) {
-      playWithSound();
-    } else {
-      demoVideo.pause();
-    }
-  }, { threshold: 0.25 });
-  videoObserver.observe(demoVideo);
-  // A play() issued while the file is still fetching can start playback
-  // after a later pause() (queued-play race) — re-pause if that happens
-  // while the section is off-screen.
-  demoVideo.addEventListener('playing', () => {
-    if (!videoInView) demoVideo.pause();
-  });
-
-  const updateDuration = () => {
-    if (actionDuration && isFinite(demoVideo.duration)) {
-      actionDuration.textContent = fmtMMSS(demoVideo.duration);
-    }
-  };
-  demoVideo.addEventListener('loadedmetadata', updateDuration);
-  demoVideo.addEventListener('durationchange', updateDuration);
-
-  demoVideo.addEventListener('timeupdate', () => {
-    const t = demoVideo.currentTime;
-    const d = demoVideo.duration || 0;
-    const pct = d ? (t / d) * 100 : 0;
-    if (actionRuntime) actionRuntime.textContent = fmtMMSS(t);
-    if (actionProgressBar) actionProgressBar.style.width = pct + '%';
-    if (actionProgressKnob) actionProgressKnob.style.left = pct + '%';
-    if (actionProgress) actionProgress.setAttribute('aria-valuenow', String(Math.round(pct)));
-  });
-}
-
-if (actionProgress && demoVideo) {
-  let dragging = false;
-  const seek = (clientX) => {
-    const rect = actionProgress.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    if (isFinite(demoVideo.duration) && demoVideo.duration > 0) {
-      demoVideo.currentTime = pct * demoVideo.duration;
-    }
-  };
-  actionProgress.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    actionProgress.setPointerCapture?.(e.pointerId);
-    seek(e.clientX);
-  });
-  actionProgress.addEventListener('pointermove', (e) => {
-    if (dragging) seek(e.clientX);
-  });
-  const endDrag = (e) => {
-    if (!dragging) return;
-    dragging = false;
-    try { actionProgress.releasePointerCapture?.(e.pointerId); } catch (_) {}
-  };
-  actionProgress.addEventListener('pointerup', endDrag);
-  actionProgress.addEventListener('pointercancel', endDrag);
-
-  actionProgress.addEventListener('keydown', (e) => {
-    const d = demoVideo.duration || 0;
-    if (!d) return;
-    if (e.key === 'ArrowLeft')  { demoVideo.currentTime = Math.max(0, demoVideo.currentTime - 5); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { demoVideo.currentTime = Math.min(d, demoVideo.currentTime + 5); e.preventDefault(); }
-  });
-}
-
 // ── Active nav link on scroll ──
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('nav a.nav-link');
@@ -800,7 +639,7 @@ applyForm?.addEventListener('submit', async (e) => {
   rows.addEventListener('touchcancel', letGo, { passive: true });
 })();
 
-// ── MARQUEES — the credibility ticker and the three catalog shelves ──
+// ── MARQUEES ──
 // Each [data-marquee] holds one [data-marquee-track]. The CSS translates the
 // track by -50%; that's only seamless if it holds two identical halves, so the
 // authored items are cloned once here (markup stays single-source; no JS → the
@@ -951,11 +790,6 @@ applyForm?.addEventListener('submit', async (e) => {
     const img = $('pc-img'); const c = p.card || { src: p.image, w: 320, h: 320 };
     img.width = c.w; img.height = c.h; img.src = c.src; img.alt = p.name;
     $('pc-kind').textContent = p.kind;
-    const made = $('pc-made');
-    made.textContent = p.made === 'scanned' ? (isPlant ? 'Scanned from a real plant' : 'Scanned on site')
-                     : p.made === 'modelled' ? 'Modelled in 3D' : '';
-    made.dataset.made = p.made || '';
-    made.hidden = !p.made;
     $('pc-name').textContent = p.name;
     const bot = $('pc-botanical'); bot.textContent = p.botanical || ''; bot.hidden = !p.botanical;
     const size = p.category === 'lighting' ? p.height
@@ -1017,6 +851,104 @@ applyForm?.addEventListener('submit', async (e) => {
 // entirely by CSS scroll-driven animations (animation-timeline: view()), so they
 // animate continuously with scroll position regardless of where the page loads.
 // No JS observer needed; see styles.css.
+
+// Dashboard code is only needed near the interactive section.
+(function journey() {
+  const root = document.getElementById('yard-root');
+  const localPreview = location.origin === 'http://127.0.0.1:8048' && new URLSearchParams(location.search).get('demo') === 'local';
+  const sceneReady = localPreview && window.opener ? new Promise(resolve => {
+    const editor = 'http://127.0.0.1:8049';
+    function receive(e) {
+      if (e.origin !== editor || e.source !== window.opener || e.data?.version !== 1) return;
+      window.removeEventListener('message', receive);
+      window.websiteScene = e.data;
+      resolve();
+    }
+    window.addEventListener('message', receive);
+    window.opener.postMessage('readyForYard', editor);
+    setTimeout(() => {
+      if (window.websiteScene) return;
+      window.removeEventListener('message', receive);
+      root.textContent = 'Open the scene again from the local editor.';
+    }, 10000);
+  }) : Promise.resolve();
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    observer.disconnect();
+    sceneReady.then(() => import('./playground-dist/yard.js')).catch(error => {
+      console.error(error);
+      root.closest('.yard-track').classList.add('editing');
+      root.textContent = 'The sample yard could not load. Please refresh to try again.';
+    });
+  }, { rootMargin: matchMedia('(max-width: 900px)').matches ? '100px 0px' : '400px' });
+  observer.observe(root);
+
+  const walk = document.querySelector('.walk-yard');
+  const video = walk.querySelector('video');
+  const toggle = walk.querySelector('.walk-toggle');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let pausedByVisitor = false;
+  function syncPlayback() {
+    walk.classList.toggle('rolling', !video.paused);
+    toggle.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + ' headset walkthrough');
+  }
+  function playPreview() {
+    video.play().catch(syncPlayback);
+  }
+  function updatePreview() {
+    if (!visible || document.hidden || motion.matches || pausedByVisitor) video.pause();
+    else if (!video.controls) playPreview();
+  }
+  toggle.addEventListener('click', () => {
+    pausedByVisitor = !video.paused;
+    if (pausedByVisitor) video.pause();
+    else playPreview();
+  });
+  walk.querySelector('.walk-full').addEventListener('click', () => {
+    walk.classList.add('playing');
+    video.controls = true;
+    video.loop = false;
+    video.currentTime = 0;
+    video.focus();
+    playPreview();
+  });
+  video.addEventListener('play', syncPlayback);
+  video.addEventListener('pause', syncPlayback);
+  video.addEventListener('ended', () => {
+    if (video.controls) {
+      walk.classList.remove('playing');
+      video.controls = false;
+      video.loop = true;
+      pausedByVisitor = true;
+      video.currentTime = 0;
+    } else updatePreview();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePreview();
+  }).observe(video);
+  document.addEventListener('visibilitychange', updatePreview);
+  motion.addEventListener('change', updatePreview);
+
+  const survey = document.querySelector('.survey');
+  new IntersectionObserver(([entry]) => {
+    survey.classList.toggle('aligned', entry.isIntersecting);
+  }, {threshold: .45}).observe(survey);
+
+  const dialog = document.getElementById('overview-dialog');
+  const overview = dialog.querySelector('video');
+  // The live cards link to the original recording, now in the overview dialog.
+  document.querySelectorAll('.caps-overview, .caps-demo').forEach(button => button.addEventListener('click', e => {
+    e.preventDefault();
+    dialog.showModal();
+    overview.play().catch(() => {});
+  }));
+  dialog.addEventListener('click', e => {
+    if (e.target !== overview) dialog.close();
+  });
+  dialog.addEventListener('close', () => overview.pause());
+})();
 
 // ── CAPABILITIES — each photo card opens its detail in one shared dialog.
 // The pool clip only fetches and plays while its detail is open; Lighting

@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Website yard · Local editor</title> <link rel="stylesheet" href="theme.css" /><link
+  rel="stylesheet"
+  href="app.css"
+/>
+<style>
+  :root {
+    --font-schibsted: system-ui;
+    --font-newsreader: Georgia;
+    --font-geist-mono: monospace;
+  }
+  #app {
+    position: fixed;
+    inset: 44px 0 0;
+    transform: translateZ(0);
+    overflow: hidden;
+  }
+  #bar {
+    display: flex;
+    height: 44px;
+    align-items: center;
+    background: #183a2f;
+    color: white;
+    padding: 0 18px;
+    gap: 24px;
+    font: 13px system-ui;
+  }
+  #hint {
+    margin-right: auto;
+  }
+  #bar button,
+  #bar label {
+    cursor: pointer;
+  }
+  #bar button {
+    background: #f6efdc;
+    color: #122e23;
+    padding: 6px 14px;
+    border-radius: 5px;
+  }
+  #bar button:disabled {
+    opacity: 0.5;
+  }
+</style>
+<div id="bar">
+  <b>Verde Vision　/　Local draft</b><span id="hint"></span
+  ><label>Import scene<input hidden type="file" accept=".json" id="load" /></label
+  ><button hidden id="restore">Restore view</button><button disabled id="preview">Preview on website ↗</button
+  ><button disabled id="download">Save website scene ↓</button>
+</div>
+<div id="app"></div>
+<script type="module" src="app.js"></script>

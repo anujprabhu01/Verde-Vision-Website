@@ -326,7 +326,8 @@ def tile_html(e: dict) -> str:
 def shelves_html(by_name: dict) -> str:
     rows = []
     for row in ROWS:
-        tiles = "\n".join(tile_html(by_name[n]) for n in row["tiles"])
+        tiles = "\n".join(tile_html(by_name[n]) for n in row["tiles"]
+                          if by_name[n]["category"] not in ("hardscape", "lighting"))
         rows.append(f'      <div class="catalog-row" data-marquee data-dir="{row["dir"]}" data-speed="{row["speed"]}">\n'
                     f'        <ul class="catalog-track" data-marquee-track>\n{tiles}\n        </ul>\n      </div>')
     return f"{MARK_OPEN}\n" + "\n".join(rows) + f"\n      {MARK_CLOSE}"
