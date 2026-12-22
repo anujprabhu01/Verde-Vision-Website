@@ -1,4 +1,4 @@
-import { setupEntrance, needsVideoOnly, showRecordedYard } from './entrance'
+import { windowsDesktop, setupEntrance, needsVideoOnly, showRecordedYard } from './entrance'
 import { useState, useRef, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LivingBlueprint } from '@/lib/viewer/LivingBlueprint'
@@ -87,7 +87,9 @@ function Yard() {
   const [version, reset] = useState(0)
   const [inviting, invite] = useState(true)
   const frame = useRef()
-  useLayoutEffect(() => setupEntrance(frame.current), [])
+  // Keep shader compilation and scene uploads out of Windows video playback.
+  const [mountViewer, setMountViewer] = useState(!windowsDesktop || !!demo)
+  useLayoutEffect(() => setupEntrance(frame.current, false, () => setMountViewer(true)), [])
   const project = stack[pos]
   const [warning, warn] = useState('')
   function clear() {
@@ -150,7 +152,7 @@ function Yard() {
       }}
     >
       <div ref={frame} className="yard-view">
-        <LivingBlueprint
+        {mountViewer && <LivingBlueprint
           key={version}
           renderer="webgl"
           project={project}
@@ -168,7 +170,7 @@ function Yard() {
             select(id)
           }}
           designer={designer}
-        />
+        />}
         <span
           className="plant-target"
           hidden={!!demo || tool !== 'AgaveAmericana' || pos !== 0}

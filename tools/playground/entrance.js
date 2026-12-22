@@ -1,6 +1,10 @@
+export const windowsDesktop = /^Win/i.test(navigator.platform) ||
+  navigator.userAgentData?.platform === 'Windows' ||
+  (location.hostname === '127.0.0.1' && new URLSearchParams(location.search).get('review') === 'windows')
+
 // Keep the final frame over the canvas until the lit yard has been drawn.
 // The video is a sibling of the canvases, under their shared edge gradients.
-export function setupEntrance(frame, videoOnly = false) {
+export function setupEntrance(frame, videoOnly = false, onComplete) {
   const section = frame.closest('.yard')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const skip = motion.matches || window.websiteScene || navigator.connection?.saveData || section.dataset.introSeen
@@ -38,7 +42,10 @@ export function setupEntrance(frame, videoOnly = false) {
     reveal()
   }
   function finish() {
+    if (complete) return
     complete = true
+    clip.pause()
+    onComplete?.()
     clearTimeout(timeout)
     reveal()
   }
@@ -72,7 +79,9 @@ export function setupEntrance(frame, videoOnly = false) {
     motion.addEventListener('change', finish, options)
     clip.src = videoOnly
       ? '/assets/capabilities/yard-intro-cpu.mp4'
-      : '/assets/capabilities/yard-intro.mp4?v=2'
+      : windowsDesktop
+        ? '/assets/capabilities/yard-intro-win.mp4'
+        : '/assets/capabilities/yard-intro.mp4?v=2'
     frame.append(clip)
     // Deep links can position the yard beneath the opening cover.
     const cover = document.getElementById('loader')
@@ -81,6 +90,8 @@ export function setupEntrance(frame, videoOnly = false) {
       else observer.observe(frame)
     }
     observeAfterCover()
+  } else {
+    onComplete?.()
   }
   return () => {
     events.abort()
