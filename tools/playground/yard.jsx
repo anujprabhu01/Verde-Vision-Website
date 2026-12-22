@@ -1,4 +1,4 @@
-import { setupEntrance } from './entrance'
+import { setupEntrance, needsVideoOnly, showRecordedYard } from './entrance'
 import { useState, useRef, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LivingBlueprint } from '@/lib/viewer/LivingBlueprint'
@@ -291,17 +291,21 @@ function Yard() {
   )
 }
 const container = document.querySelector('#yard-root')
-const root = createRoot(container)
-function start() {
-  container.closest('.yard').classList.add('building')
-  root.render(<Yard />)
+if (!demo && needsVideoOnly()) {
+  showRecordedYard(container)
+} else {
+  const root = createRoot(container)
+  function start() {
+    container.closest('.yard').classList.add('building')
+    root.render(<Yard />)
+  }
+  container.addEventListener('yard-unavailable', () => {
+    root.render(
+      <div className="yard-error" role="status">
+        <span>The 3D yard couldn’t start on this device.</span>
+        <button type="button" onClick={start}>Try again</button>
+      </div>,
+    )
+  })
+  start()
 }
-container.addEventListener('yard-unavailable', () => {
-  root.render(
-    <div className="yard-error" role="status">
-      <span>The 3D yard couldn’t start on this device.</span>
-      <button type="button" onClick={start}>Try again</button>
-    </div>,
-  )
-})
-start()

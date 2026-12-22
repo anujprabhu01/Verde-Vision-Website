@@ -1,7 +1,7 @@
 # Local playground
 
 Run from the website root with a separate dashboard checkout and its npm dependencies installed.
-Tested with dashboard revision cb5362f. The default checkout is ~/verde-vision-dashboard-terra.
+The packaged viewer and desktop video use dashboard revision 12549db. The default checkout is ~/verde-vision-dashboard-terra.
 
     npm --prefix tools/playground ci
     npm --prefix tools/playground run build
@@ -15,6 +15,20 @@ The site imports the actual LivingBlueprint canvas, catalog, and pool geometry. 
 adapter in build.mjs adjusts camera controls, scrolling and opening animation in memory. Recheck the adapter when updating dashboard revisions. The sample
 project, toolbar, and undo history run in the browser. No project credentials are needed.
 The muted loop in assets/capabilities/garden-pool.mp4 combines recordings from different yards. It is independent of the editable sample.
+
+## Desktop intro
+
+The desktop recording and the viewer must use the same project, materials and saved camera.
+After a scene change, regenerate both yard-intro MP4s, the first-frame poster and
+yard-finished.webp in assets/capabilities. For the current 8:3 recording the camera
+uses 90% of the saved zoom and zero vertical shift. The .yard-intro rule restores
+the live scale and 22px offset. The recording excludes the toolbar and CSS gradients.
+
+Accelerated desktops play yard-intro.mp4 over the live scene until it is ready.
+Software renderers play yard-intro-cpu.mp4 and keep the completed still without
+editing controls. Mobile loads only dashboard-yard.webp for the viewer.
+Check the camera match, reduced motion, scrolling away and back, and edits after
+playback whenever the viewer is rebuilt.
 
 ## Local website scene editor and library
 

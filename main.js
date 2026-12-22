@@ -15,10 +15,13 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         if (++tries < 100) setTimeout(jump, 80);
         return;
       }
-      deepLink.scrollIntoView();
+      // Start the desktop demo in view, without a smooth scroll racing the loader.
+      deepLink.scrollIntoView({ behavior: deepLink.id === 'in-action' ? 'instant' : 'auto' });
     };
     jump();
-    window.addEventListener('load', () => setTimeout(() => deepLink.scrollIntoView(), 250), { once: true });
+    if (deepLink.id !== 'in-action') {
+      window.addEventListener('load', () => setTimeout(() => deepLink.scrollIntoView(), 250), { once: true });
+    }
   } else {
     // The browser can (re)apply its remembered scroll position after this
     // script runs — once webfonts swap, or once the Plant Library's 3D
@@ -559,6 +562,7 @@ applyForm?.addEventListener('submit', async (e) => {
     });
   }
 
+  const hover = matchMedia('(hover: hover)');
   let raf = null;
   function loop() {
     mouse.x += (mouse.tx - mouse.x) * 0.12;
@@ -567,7 +571,11 @@ applyForm?.addEventListener('submit', async (e) => {
     measure();
     let moving = Math.abs(mouse.tx - mouse.x) > 0.2 || Math.abs(mouse.ty - mouse.y) > 0.2
       || Math.abs(mouse.target - mouse.on) > 0.003;
-    bubbles.forEach((b) => { if (b.growth > 0.5) moving = true; });
+    // Desktop bubbles stop drifting while open. Redraw during their
+    // resize, then let the background rest instead of repainting forever.
+    if (!hover.matches || !window.ResizeObserver) {
+      moving ||= bubbles.some(b => b.growth > 0.5);
+    }
     computeField();
     draw();
     raf = moving ? requestAnimationFrame(loop) : null;
@@ -594,6 +602,10 @@ applyForm?.addEventListener('submit', async (e) => {
 
   if (reduce) return;
 
+  if (window.ResizeObserver) {
+    const sizes = new ResizeObserver(wake);
+    bubbles.forEach(b => sizes.observe(b.el));
+  }
   why.addEventListener('pointermove', (e) => {
     const r = why.getBoundingClientRect();
     mouse.tx = e.clientX - r.left;
@@ -888,7 +900,7 @@ applyForm?.addEventListener('submit', async (e) => {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       observer.disconnect();
-      sceneReady.then(() => import('./playground-dist/yard.js?v=4')).catch(error => {
+      sceneReady.then(() => import('./playground-dist/yard.js?v=7')).catch(error => {
         console.error(error);
         root.closest('.yard-track').classList.add('editing');
         root.textContent = 'The sample yard could not load. Please refresh to try again.';

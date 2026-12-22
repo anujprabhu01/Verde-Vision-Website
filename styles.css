@@ -2706,7 +2706,7 @@ html.card-open .catalog-track { animation-play-state: paused !important; }
   .walk-yard { min-height:590px }
 }
 
-/* Keep normal page scrolling while the dashboard assembles the yard. */
+/* Keep normal scrolling until the interactive yard is ready. */
 .yard.building .glass { visibility:hidden }
 .yard.building .yard-view { pointer-events:none }
 @media(max-width:900px){
@@ -2978,4 +2978,22 @@ html.card-open .catalog-track { animation-play-state: paused !important; }
   object-fit:cover;
   object-position:center 42%;
   mask-image:linear-gradient(transparent,black 14%,black 84%,transparent);
+}
+
+/* Match LivingBlueprint's height-based perspective, including the 22px
+   vertical camera shift. The recording has 10% overscan (0.9x zoom). */
+@media (min-width:901px) and (pointer:fine) {
+  .yard:not(.yard-still) { min-height:34vw }
+}
+.yard-intro {
+  position:absolute; top:calc(50% - 22px); left:50%;
+  height:calc(100% / .9); width:auto; max-width:none; aspect-ratio:8/3;
+  transform:translate(-50%, -50%); pointer-events:none;
+  background:#ebcfac; transition:opacity .42s ease;
+}
+.yard-intro.departing { opacity:0 }
+.yard.building .yard-guide { visibility:hidden }
+@media(prefers-reduced-motion:no-preference) {
+  .yard:not(.building) :is(.glass,.yard-guide) { animation:yard-tools-in .38s ease-out both }
+  @keyframes yard-tools-in { from {opacity:0} to {opacity:1} }
 }

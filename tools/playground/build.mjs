@@ -37,61 +37,16 @@ const embed = {
           change('gs.failed = !gs.layer;', '$& if (gs.failed) graphicsError(glCv);')
           change('const gl = glLayer();', '$& if (!gl) return;')
           change('glDrawn = new Set(glDrew ?', 'if (!glDrew) return; $&')
-          // Let the dashboard run its normal timed growth, including the
-          // block and tile meshes. The website only controls the entrance.
+          // Start at the saved camera with the complete scene. The video
+          // supplies all construction motion while the viewer warms up.
           change('const seen = embed && !interactive ?', 'const seen = embed ?')
           change('let onScreen = true;', 'let onScreen = false;')
-          change(
-            'const growth = cam.growth;',
-            `$&
-            const host=wrap.closest('.yard-view');
-            const entrance=host.entrance;
-            let eligible=false;
-            // Phones start with static meshes and the saved camera. Never queue
-            // the construction or initial plant growth on these devices.
-            let intro=!mobileYard && !!entrance && !entrance.finished && !reducedMotion;
-            if(intro){
-              cam.waiting=true;
-              growth.yard={start:Infinity};
-              for(const item of scene.instances) sprout(growth,item.id,Infinity,1);
-            }
-          `,
-          )
-          change(
-            'if (cam.waiting && H > 0 && drawn)',
-            `if (cam.waiting && entrance.visible && !entrance.finished && H > 0 && drawn && !document.documentElement.classList.contains("is-loading"))`,
-          )
-          // Keep the house animation in sync with the first lit frame.
-          change(
-            'if (!holdRef.current && (isLight(layer) ? layer.ready : layer !== undefined)) {',
-            `eligible = true;
-            if (isLight(layer) && layer.ready) {`,
-          )
-          change('|| (!!cam.waiting && !holdRef.current)', '|| (!!cam.waiting && eligible)')
-          change('const start = performance.now() + 170;', 'const start = performance.now() + 60;')
-          change('far: Math.min(1, Math.max(0, 1 - back(p)))', 'far: Math.random()')
+          change('const growth = cam.growth;', "$& const host = wrap.closest('.yard-view');")
           change(
             'const sh = shiftRef.current;',
-            `
-            if(mobileYard && entrance && !entrance.finished){
+            `if (host.viewerReady) {
               const layer = glLayerRef.current?.layer;
-              if (isLight(layer) && layer.ready) entrance.finish();
-            }
-            if(intro){
-              const age = tick - (growth.yard?.start ?? Infinity);
-              const t = entrance.finished ? 1 : clamp(age / 1650,0,1);
-              const easeIn = t*t*(3-2*t);
-              for (const v of [cur,tgt]){
-                v.el = V3D.el + 23*(1-easeIn);
-                v.az = V3D.az - 10*(1-easeIn);
-                v.dist = V3D.dist*(1+.09*(1-easeIn));
-              }
-              if(entrance.finished || (!cam.waiting && tick>=growth.until)){
-                finish(growth);
-                cam.waiting=undefined;
-                intro=false;
-                entrance.finish();
-              }
+              if (isLight(layer) && layer.ready) host.viewerReady();
             }
             $&`,
           )
@@ -131,6 +86,8 @@ const embed = {
           change('let lastMode: "3d" | "plan" = "3d";', 'let lastMode = tgt.planT === 1 ? "plan" : "3d";')
         }
         if (file.endsWith('/light/layer.ts')) {
+          // Wait through the sand-to-lit fade before exposing the canvas.
+          change('stage.baked() && fade > 0);', 'stage.baked() && fade >= 1);')
           // Use the real context for capability checks. Avoid creating a
           // second probe context, and never substitute the older renderer.
           change(
