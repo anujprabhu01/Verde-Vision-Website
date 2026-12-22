@@ -5,6 +5,9 @@ import { LivingBlueprint } from '@/lib/viewer/LivingBlueprint'
 import { allowed, catalog, pool, item } from './sample'
 
 import websiteYard from './website-yard.json'
+// Use the dashboard's canvas renderer on phones and tablets. Pick once
+// so rotation doesn't recreate the viewer or discard edits.
+const compact = matchMedia('(max-width: 900px), (pointer: coarse)').matches
 const demo = window.websiteScene
 const scene = demo || websiteYard
 const sample = scene.project
@@ -151,6 +154,7 @@ function Yard() {
       <div ref={frame} className="yard-view">
         <LivingBlueprint
           key={version}
+          renderer={compact ? 'canvas' : 'webgl'}
           project={project}
           projectName={project.projectName}
           showPrices={false}

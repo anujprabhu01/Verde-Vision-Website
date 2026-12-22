@@ -27,6 +27,8 @@ const embed = {
         }
         if (file.endsWith('tsx')) {
           code = 'import websiteYard from ' + JSON.stringify(path.resolve('website-yard.json')) + ';\n' + code
+          change('dpr = Math.min(devicePixelRatio || 1, 2);',
+            'dpr = Math.min(devicePixelRatio || 1, rendererRef.current === "canvas" ? 1.5 : 2);')
           // Let the dashboard run its normal timed growth, including the
           // block and tile meshes. The website only controls the entrance.
           change('const seen = embed && !interactive ?', 'const seen = embed ?')

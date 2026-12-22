@@ -458,9 +458,11 @@ applyForm?.addEventListener('submit', async (e) => {
   function resize() {
     const r = why.getBoundingClientRect();
     w = r.width; h = r.height;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+    // Avoid reallocating the whole contour canvas as mobile browser bars move.
+    const dpr = Math.min(w <= 900 ? 1 : 2, window.devicePixelRatio || 1);
+    const width = Math.round(w * dpr), height = Math.round(h * dpr);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -875,7 +877,7 @@ applyForm?.addEventListener('submit', async (e) => {
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     observer.disconnect();
-    sceneReady.then(() => import('./playground-dist/yard.js')).catch(error => {
+    sceneReady.then(() => import('./playground-dist/yard.js?v=2')).catch(error => {
       console.error(error);
       root.closest('.yard-track').classList.add('editing');
       root.textContent = 'The sample yard could not load. Please refresh to try again.';
