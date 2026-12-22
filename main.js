@@ -874,16 +874,28 @@ applyForm?.addEventListener('submit', async (e) => {
       root.textContent = 'Open the scene again from the local editor.';
     }, 10000);
   }) : Promise.resolve();
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(e => e.isIntersecting)) return;
-    observer.disconnect();
-    sceneReady.then(() => import('./playground-dist/yard.js?v=4')).catch(error => {
-      console.error(error);
-      root.closest('.yard-track').classList.add('editing');
-      root.textContent = 'The sample yard could not load. Please refresh to try again.';
-    });
-  }, { rootMargin: matchMedia('(max-width: 900px)').matches ? '100px 0px' : '400px' });
-  observer.observe(root);
+  // Decide once so turning a phone sideways can never start the WebGL viewer.
+  const still = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  if (still && !localPreview) {
+    const preview = new Image(1300, 1081);
+    preview.alt = '3D dashboard view of the sample yard with a pool, patio and desert planting beds.';
+    preview.decoding = 'async';
+    preview.loading = 'lazy';
+    preview.src = 'assets/capabilities/dashboard-yard.webp';
+    root.closest('.yard').classList.replace('building', 'yard-still');
+    root.replaceChildren(preview);
+  } else {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      observer.disconnect();
+      sceneReady.then(() => import('./playground-dist/yard.js?v=4')).catch(error => {
+        console.error(error);
+        root.closest('.yard-track').classList.add('editing');
+        root.textContent = 'The sample yard could not load. Please refresh to try again.';
+      });
+    }, { rootMargin: '400px' });
+    observer.observe(root);
+  }
 
   const walk = document.querySelector('.walk-yard');
   const video = walk.querySelector('video');
